@@ -76,15 +76,7 @@ func TestFormatDate(t *testing.T) {
 	}
 }
 
-func TestApkMB(t *testing.T) {
-	for size, want := range map[int64]int64{54_600_000: 55, 54_400_000: 54, 2_600_000: 3} {
-		if got := apkMB(size); got != want {
-			t.Errorf("apkMB(%d) = %d, want %d", size, got, want)
-		}
-	}
-}
-
-// fixture makes an output dir holding a Flutter build at /app/ and an APK, as the deploy steps leave them.
+// fixture makes an output dir holding a Flutter build at /app/, as the deploy steps leave it.
 func fixture(t *testing.T, baseHref string) Options {
 	t.Helper()
 	out := t.TempDir()
@@ -92,14 +84,7 @@ func fixture(t *testing.T, baseHref string) Options {
 		os.MkdirAll(filepath.Join(out, "app"), 0o755)
 		os.WriteFile(filepath.Join(out, "app", "index.html"), []byte(`<html><head><base href="`+baseHref+`"></head></html>`), 0o644)
 	}
-	apk := filepath.Join(t.TempDir(), "app-release.apk")
-	f, err := os.Create(apk)
-	if err != nil {
-		t.Fatal(err)
-	}
-	f.Truncate(2_600_000)
-	f.Close()
-	return Options{Out: out, APKPath: apk, Status: Status{ProductCount: 8141, HistorySince: since}}
+	return Options{Out: out, Status: Status{ProductCount: 8141, HistorySince: since}}
 }
 
 func built(t *testing.T) Options {
@@ -129,21 +114,13 @@ func TestBuildRefusesWithoutApp(t *testing.T) {
 	}
 }
 
-func TestBuildRefusesWithoutAPK(t *testing.T) {
-	o := fixture(t, "/app/")
-	o.APKPath = filepath.Join(t.TempDir(), "missing.apk")
-	if err := Build(o); err == nil {
-		t.Error("want an error")
-	}
-}
-
 func TestBuildLanding(t *testing.T) {
 	o := built(t)
 	en, _ := loadText("en")
 	page := read(t, filepath.Join(o.Out, "index.html"))
 	for _, want := range []string{
 		`<html lang="en">`, en["headline"], `<span data-count>8,141</span>`, "1 Nov 2026",
-		`href="/app/"`, `href="/android/"`, "APK, 3 MB",
+		`href="/app/"`,
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("landing page lacks %q", want)
@@ -154,9 +131,6 @@ func TestBuildLanding(t *testing.T) {
 	}
 	if m := regexp.MustCompile(`src="https?://`).FindString(page); m != "" {
 		t.Errorf("page loads from another site: %s", m)
-	}
-	if st, err := os.Stat(filepath.Join(o.Out, "ringgit-radar.apk")); err != nil || st.Size() != 2_600_000 {
-		t.Errorf("apk not copied: %v", err)
 	}
 	if _, err := os.Stat(filepath.Join(o.Out, "site", "fonts", "MPLUSRounded1c-Regular.woff2")); err != nil {
 		t.Error(err)
@@ -240,49 +214,25 @@ func TestFontsCoverText(t *testing.T) {
 	}
 }
 
-func TestBuildAndroid(t *testing.T) {
-	o := built(t)
-	en, _ := loadText("en")
-	page := read(t, filepath.Join(o.Out, "android", "index.html"))
-	for _, want := range []string{
-		`<html lang="en">`, `href="/ringgit-radar.apk" download`, "APK file, 3 MB",
-		`href="/app/"`, `href="/app/privacy"`, en["unofficial"],
-	} {
-		if !strings.Contains(page, want) {
-			t.Errorf("android page lacks %q", want)
-		}
-	}
-	if strings.Contains(page, `href="/privacy"`) {
-		t.Error("android page links the old /privacy")
-	}
-	for _, l := range Langs {
-		if !strings.Contains(page, `href="`+l.Prefix+`/android/"`) {
-			t.Errorf("android page has no switch link to %s/android/", l.Prefix)
-		}
-	}
-}
-
 func TestBuildAllLanguages(t *testing.T) {
 	o := built(t)
-	for _, l := range []struct{ code, html, prefix string }{{"zh", "zh-Hans", "/zh"}, {"ms", "ms", "/ms"}} {
+	for _, l := range []struct{ code, html string }{{"zh", "zh-Hans"}, {"ms", "ms"}} {
 		tx, err := loadText(l.code)
 		if err != nil {
 			t.Fatal(err)
 		}
 		page := read(t, filepath.Join(o.Out, l.code, "index.html"))
-		for _, want := range []string{`<html lang="` + l.html + `">`, string(render(tx["headline"], nil)), `href="` + l.prefix + `/android/"`, `href="/app/"`} {
+		for _, want := range []string{`<html lang="` + l.html + `">`, string(render(tx["headline"], nil)), `href="/app/"`} {
 			if !strings.Contains(page, want) {
 				t.Errorf("%s landing page lacks %q", l.code, want)
 			}
 		}
 	}
 	for _, l := range Langs {
-		for dir, kind := range map[string]string{"/": "landing", "/android/": "android"} {
-			page := read(t, filepath.Join(o.Out, filepath.FromSlash(l.Prefix+dir), "index.html"))
-			for _, m := range Langs {
-				if !strings.Contains(page, `href="`+m.Prefix+dir+`" hreflang="`+m.HTMLLang+`"`) {
-					t.Errorf("%s %s page has no switch link to %s%s", l.Code, kind, m.Prefix, dir)
-				}
+		page := read(t, filepath.Join(o.Out, filepath.FromSlash(l.Prefix+"/"), "index.html"))
+		for _, m := range Langs {
+			if !strings.Contains(page, `href="`+m.Prefix+`/" hreflang="`+m.HTMLLang+`"`) {
+				t.Errorf("%s landing page has no switch link to %s/", l.Code, m.Prefix)
 			}
 		}
 	}

@@ -451,7 +451,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get privacyDeviceBody =>
-      'Senarai Hajat anda, pilihan tema dan bahasa anda serta tetapan \"Tunjuk semua tajuk\" disimpan pada peranti ini sahaja: dalam storan setempat pelayar di web, dalam keutamaan aplikasi di Android. Apabila anda membuka Senarai Hajat, aplikasi meminta permainan-permainan itu daripada pelayan kami mengikut id permainan, jadi pelayan menerima id tersebut dalam permintaan itu untuk menjawabnya. Pelayan tidak menyimpan id itu atau mengaitkannya dengan anda.';
+      'Senarai Hajat anda, pilihan tema dan bahasa anda serta tetapan \"Tunjuk semua tajuk\" disimpan pada peranti ini sahaja, dalam storan setempat pelayar anda. Apabila anda membuka Senarai Hajat, aplikasi meminta permainan-permainan itu daripada pelayan kami mengikut id permainan, jadi pelayan menerima id tersebut dalam permintaan itu untuk menjawabnya. Pelayan tidak menyimpan id itu atau mengaitkannya dengan anda.';
 
   @override
   String get privacyLogsTitle => 'Apa yang dilog oleh pelayan kami';
@@ -466,14 +466,14 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get privacyPicturesBody =>
-      'Seni permainan dan tangkapan skrin dimuatkan terus daripada pelayan imej kedai (img-eshop.cdn.nintendo.net). Pelayar atau telefon anda meminta setiap gambar daripada pelayan itu, jadi Nintendo menerima alamat internet anda dan butiran biasa sesuatu permintaan, di bawah dasar privasi Nintendo sendiri. Ringgit Radar tidak menyimpan sebarang gambar dan tidak menyerahkannya kepada pihak lain.';
+      'Seni permainan dan tangkapan skrin dimuatkan terus daripada pelayan imej kedai (img-eshop.cdn.nintendo.net). Pelayar anda meminta setiap gambar daripada pelayan itu, jadi Nintendo menerima alamat internet anda dan butiran biasa sesuatu permintaan, di bawah dasar privasi Nintendo sendiri. Ringgit Radar tidak menyimpan sebarang gambar dan tidak menyerahkannya kepada pihak lain.';
 
   @override
   String get privacyOthersTitle => 'Siapa lagi yang melihat lawatan anda';
 
   @override
   String get privacyOthersBody =>
-      'Laman dan pelayannya berjalan di Vercel. Vercel menyimpan log permintaan di bawah dasarnya sendiri, yang boleh termasuk halaman yang anda minta, masa, alamat internet anda dan jenis pelayar anda. Data harga disimpan di Supabase; ia hanya menyimpan harga permainan dan tiada apa-apa tentang pelawat, dan ia hanya menerima permintaan daripada pelayan kami. Selain gambar tersebut, versi web memuatkan segala-galanya, termasuk fon, daripada alamat kami sendiri, dan aplikasi Android hanya berhubung dengan pelayan kami.';
+      'Laman dan pelayannya berjalan di Vercel. Vercel menyimpan log permintaan di bawah dasarnya sendiri, yang boleh termasuk halaman yang anda minta, masa, alamat internet anda dan jenis pelayar anda. Data harga disimpan di Supabase; ia hanya menyimpan harga permainan dan tiada apa-apa tentang pelawat, dan ia hanya menerima permintaan daripada pelayan kami. Selain gambar tersebut, laman ini memuatkan segala-galanya, termasuk fon, daripada alamat kami sendiri.';
 
   @override
   String get privacyNotNintendoTitle => 'Bukan Nintendo';

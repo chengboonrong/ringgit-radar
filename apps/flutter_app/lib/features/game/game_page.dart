@@ -293,109 +293,104 @@ class _MediaState extends State<_Media> {
     if (hashes.isEmpty) {
       return AspectRatio(aspectRatio: 16 / 9, child: Container(color: tk.skeleton));
     }
-    return LayoutBuilder(
-      builder: (context, c) => Column(
-        children: [
-          AspectRatio(
-            aspectRatio: 16 / 9,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: FocusableActionDetector(
-                    onShowFocusHighlight: (v) => setState(() => _focused = v),
-                    shortcuts: const {
-                      SingleActivator(LogicalKeyboardKey.arrowLeft):
-                          _StepIntent(-1),
-                      SingleActivator(LogicalKeyboardKey.arrowRight):
-                          _StepIntent(1),
-                    },
-                    actions: {
-                      _StepIntent: CallbackAction<_StepIntent>(
-                        onInvoke: (i) {
-                          _go(_page + i.by, hashes.length);
-                          return null;
-                        },
-                      ),
-                    },
-                    child: GradientRing(
-                      show: _focused || widget.flash,
-                      radius: 10,
-                      child: Semantics(
-                        label: context.l10n.mediaPosition(_page + 1, hashes.length),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: PageView.builder(
-                            controller: _controller,
-                            itemCount: hashes.length,
-                            onPageChanged: (i) => setState(() => _page = i),
-                            itemBuilder: (context, i) {
-                              final art = ArtImage(
-                                hash: hashes[i],
-                                logicalWidth: c.maxWidth,
-                              );
-                              return i == 0
-                                  ? Hero(tag: widget.heroTag, child: art)
-                                  : art;
-                            },
-                          ),
+    return Column(
+      children: [
+        AspectRatio(
+          aspectRatio: 16 / 9,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: FocusableActionDetector(
+                  onShowFocusHighlight: (v) => setState(() => _focused = v),
+                  shortcuts: const {
+                    SingleActivator(LogicalKeyboardKey.arrowLeft):
+                        _StepIntent(-1),
+                    SingleActivator(LogicalKeyboardKey.arrowRight):
+                        _StepIntent(1),
+                  },
+                  actions: {
+                    _StepIntent: CallbackAction<_StepIntent>(
+                      onInvoke: (i) {
+                        _go(_page + i.by, hashes.length);
+                        return null;
+                      },
+                    ),
+                  },
+                  child: GradientRing(
+                    show: _focused || widget.flash,
+                    radius: 10,
+                    child: Semantics(
+                      label: context.l10n.mediaPosition(_page + 1, hashes.length),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: PageView.builder(
+                          controller: _controller,
+                          itemCount: hashes.length,
+                          onPageChanged: (i) => setState(() => _page = i),
+                          itemBuilder: (context, i) {
+                            final art = ArtImage(hash: hashes[i]);
+                            return i == 0
+                                ? Hero(tag: widget.heroTag, child: art)
+                                : art;
+                          },
                         ),
                       ),
                     ),
                   ),
                 ),
-                if (wide && hashes.length > 1) ...[
-                  Positioned(
-                    left: 4,
-                    top: 0,
-                    bottom: 0,
-                    child: Center(
-                      child: _Arrow(
-                        forward: false,
-                        enabled: _page > 0,
-                        onTap: () => _go(_page - 1, hashes.length),
-                      ),
+              ),
+              if (wide && hashes.length > 1) ...[
+                Positioned(
+                  left: 4,
+                  top: 0,
+                  bottom: 0,
+                  child: Center(
+                    child: _Arrow(
+                      forward: false,
+                      enabled: _page > 0,
+                      onTap: () => _go(_page - 1, hashes.length),
                     ),
                   ),
-                  Positioned(
-                    right: 4,
-                    top: 0,
-                    bottom: 0,
-                    child: Center(
-                      child: _Arrow(
-                        forward: true,
-                        enabled: _page < hashes.length - 1,
-                        onTap: () => _go(_page + 1, hashes.length),
-                      ),
+                ),
+                Positioned(
+                  right: 4,
+                  top: 0,
+                  bottom: 0,
+                  child: Center(
+                    child: _Arrow(
+                      forward: true,
+                      enabled: _page < hashes.length - 1,
+                      onTap: () => _go(_page + 1, hashes.length),
                     ),
                   ),
-                ],
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (hashes.length > 1) ...[
+          const SizedBox(height: 10),
+          ExcludeSemantics(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < hashes.length; i++)
+                  Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    width: 7,
+                    height: 7,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: i == _page
+                          ? tk.text
+                          : tk.hint.withValues(alpha: 0.4),
+                    ),
+                  ),
               ],
             ),
           ),
-          if (hashes.length > 1) ...[
-            const SizedBox(height: 10),
-            ExcludeSemantics(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (var i = 0; i < hashes.length; i++)
-                    Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 3),
-                      width: 7,
-                      height: 7,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: i == _page
-                            ? tk.text
-                            : tk.hint.withValues(alpha: 0.4),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ],
         ],
-      ),
+      ],
     );
   }
 }

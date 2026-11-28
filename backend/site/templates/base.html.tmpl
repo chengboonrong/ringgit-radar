@@ -92,19 +92,10 @@ footer li a { display: inline-block; min-height: 44px; padding: 10px 0; }
 <script>
 (function () {
   var ua = navigator.userAgent;
-  var android = /Android/i.test(ua);
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var cta = document.getElementById('cta');
-  if (cta) {
-    var open = document.getElementById('open'), droid = document.getElementById('android');
-    if (android) {
-      cta.insertBefore(droid, cta.firstChild);
-      droid.querySelector('a').className = 'btn primary';
-      open.className = 'btn secondary';
-    } else if (ios) {
-      droid.hidden = true;
-      document.getElementById('iphone').hidden = false;
-    }
+  if (ios) {
+    var iphone = document.getElementById('iphone');
+    if (iphone) iphone.hidden = false;
   }
   // Only a real choice of language is carried into the app: the zh and ms pages, or the EN switch link.
   var lang = document.body.getAttribute('data-lang');

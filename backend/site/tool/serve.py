@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 
 root, port, api = sys.argv[1], int(sys.argv[2]), sys.argv[3].rstrip("/")
-SLASHLESS = {"/zh", "/ms", "/app", "/android", "/zh/android", "/ms/android"}
+SLASHLESS = {"/zh", "/ms", "/app"}
 HEADERS = {
     "Cross-Origin-Opener-Policy": "same-origin",
     "Cross-Origin-Embedder-Policy": "credentialless",

@@ -1,4 +1,4 @@
-// Package site builds the landing pages and the Android download pages of ringgitradar.snitco.com from one
+// Package site builds the landing pages of ringgitradar.snitco.com from one
 // set of templates and one text file per language. It writes them into the Vercel output directory, next
 // to the Flutter web build in app/, and never deletes anything there.
 package site
@@ -8,7 +8,6 @@ import (
 	"embed"
 	"fmt"
 	"html/template"
-	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -32,15 +31,13 @@ var switchLabels = map[string]string{"en": "EN", "zh": "中文", "ms": "BM"}
 
 // Options says where to write and what to write it with.
 type Options struct {
-	Out     string // the Vercel output directory; the Flutter build must already be in Out/app
-	APKPath string // the release APK, copied to Out/ringgit-radar.apk
-	Status  Status // the live numbers
+	Out    string // the Vercel output directory; the Flutter build must already be in Out/app
+	Status Status // the live numbers
 }
 
-// kinds are the two page kinds, and where each lives under a language's prefix.
+// kinds are the page kinds, and where each lives under a language's prefix.
 var kinds = []struct{ name, dir, title, description string }{
 	{"landing", "/", "metaTitle", "metaDescription"},
-	{"android", "/android/", "androidTitle", "androidMetaDescription"},
 }
 
 type switchLink struct {
@@ -81,7 +78,7 @@ func a(href string, label template.HTML) template.HTML {
 	return template.HTML(`<a href="`+template.HTMLEscapeString(href)+`">`) + label + "</a>"
 }
 
-// Build writes every page, the static files and the APK into o.Out.
+// Build writes every page and static file into o.Out.
 func Build(o Options) error {
 	appIndex := filepath.Join(o.Out, "app", "index.html")
 	b, err := os.ReadFile(appIndex)
@@ -90,13 +87,6 @@ func Build(o Options) error {
 	}
 	if !bytes.Contains(b, []byte(`<base href="/app/">`)) {
 		return fmt.Errorf("%s was not built with --base-href /app/", appIndex)
-	}
-	st, err := os.Stat(o.APKPath)
-	if err != nil {
-		return fmt.Errorf("the APK: %w", err)
-	}
-	if err := copyFile(o.APKPath, filepath.Join(o.Out, "ringgit-radar.apk")); err != nil {
-		return err
 	}
 	var sitemap []string
 	for _, k := range kinds {
@@ -118,11 +108,8 @@ func Build(o Options) error {
 			p.args = map[string]template.HTML{
 				"count":    template.HTML(`<span data-count>` + formatCount(o.Status.ProductCount) + `</span>`),
 				"date":     template.HTML(formatDate(o.Status.HistorySince, l.Code)),
-				"size":     template.HTML(fmt.Sprint(apkMB(st.Size()))),
 				"email":    a("mailto:ringgitradar@snitco.com", "ringgitradar@snitco.com"),
 				"dataPage": a("/app/data-sources", render(text["dataPageLink"], nil)),
-				"web":      a("/app/", render(text["webLink"], nil)),
-				"privacy":  a("/app/privacy", render(text["privacyLink"], nil)),
 			}
 			p.Title, p.Description = text[k.title], text[k.description]
 			var buf bytes.Buffer
@@ -170,24 +157,4 @@ func write(name string, b []byte) error {
 		return err
 	}
 	return os.WriteFile(name, b, 0o644)
-}
-
-func copyFile(from, to string) error {
-	in, err := os.Open(from)
-	if err != nil {
-		return err
-	}
-	defer in.Close()
-	if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
-		return err
-	}
-	out, err := os.Create(to)
-	if err != nil {
-		return err
-	}
-	if _, err := io.Copy(out, in); err != nil {
-		out.Close()
-		return err
-	}
-	return out.Close()
 }

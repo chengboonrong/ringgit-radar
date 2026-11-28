@@ -12,9 +12,7 @@ import (
 // pages lists every built page as (lang, path).
 func pages() (out [][2]string) {
 	for _, l := range Langs {
-		for _, dir := range []string{"/", "/android/"} {
-			out = append(out, [2]string{l.Code, l.Prefix + dir})
-		}
+		out = append(out, [2]string{l.Code, l.Prefix + "/"})
 	}
 	return out
 }
@@ -98,8 +96,8 @@ func TestSitemap(t *testing.T) {
 	o := built(t)
 	sm := read(t, filepath.Join(o.Out, "sitemap.xml"))
 	locs := regexp.MustCompile(`<loc>([^<]*)</loc>`).FindAllStringSubmatch(sm, -1)
-	if len(locs) != 6 {
-		t.Errorf("sitemap has %d entries, want 6", len(locs))
+	if len(locs) != 3 {
+		t.Errorf("sitemap has %d entries, want 3", len(locs))
 	}
 	for _, pg := range pages() {
 		if !strings.Contains(sm, "<loc>"+Origin+pg[1]+"</loc>") {

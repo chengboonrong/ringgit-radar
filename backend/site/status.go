@@ -69,6 +69,3 @@ func formatDate(t time.Time, lang string) string {
 	}
 	return fmt.Sprintf("%d %s %d", t.Day(), months[lang][t.Month()-1], t.Year())
 }
-
-// apkMB is the APK's size in decimal megabytes, rounded to the nearest.
-func apkMB(size int64) int64 { return (size + 500_000) / 1_000_000 }

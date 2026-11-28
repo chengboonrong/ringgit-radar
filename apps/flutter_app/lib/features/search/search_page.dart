@@ -255,7 +255,7 @@ class _GenreTiles extends ConsumerWidget {
                         ),
                         AspectRatio(
                           aspectRatio: 16 / 9,
-                          child: ClipRRect(borderRadius: BorderRadius.circular(6), child: ArtImage(hash: list[i].cover, logicalWidth: art)),
+                          child: ClipRRect(borderRadius: BorderRadius.circular(6), child: ArtImage(hash: list[i].cover)),
                         ),
                       ],
                     ),

@@ -149,7 +149,7 @@ class GameCard extends ConsumerWidget {
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            Hero(tag: heroTag, child: ArtImage(hash: game.image, logicalWidth: width)),
+                            Hero(tag: heroTag, child: ArtImage(hash: game.image)),
                             if (style == GameCardStyle.list && chips.isNotEmpty) Positioned(left: 6, top: 6, child: chips.first),
                             if (game.kindLabel(context.l10n).isNotEmpty)
                               Positioned(

@@ -8,9 +8,8 @@ const base = (process.argv[2] || '').replace(/\/$/, '');
 if (!base || !process.env.AXE) throw new Error('usage: AXE=<axe.min.js> node tool/check.js <base URL>');
 const origin = new URL(base).origin;
 const nsuid = process.env.NSUID || '70010000109166';
-const PAGES = ['/', '/zh/', '/ms/', '/android/', '/zh/android/', '/ms/android/'];
+const PAGES = ['/', '/zh/', '/ms/'];
 const UA = {
-  android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36',
   iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
   ipad: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15',
 };
@@ -75,18 +74,8 @@ function assert(ok, msg) {
     const c = await ctx({ viewport: { width: 1280, height: 900 } });
     const page = await c.newPage();
     await page.goto(base + '/');
-    assert((await order(page)) === 'open,android,iphone:hidden', 'order ' + (await order(page)));
+    assert((await order(page)) === 'open,iphone:hidden', 'order ' + (await order(page)));
     assert((await cls(page, '#open')).includes('primary'), 'Open is not red');
-    await c.close();
-  });
-
-  await check('android-order', async () => {
-    const c = await ctx({ userAgent: UA.android, isMobile: true, hasTouch: true });
-    const page = await c.newPage();
-    await page.goto(base + '/ms/');
-    assert((await order(page)) === 'android,open,iphone:hidden', 'order ' + (await order(page)));
-    assert((await cls(page, '#android a')).includes('primary'), 'Android is not red');
-    assert((await cls(page, '#open')).includes('secondary'), 'Open is still red');
     await c.close();
   });
 
@@ -101,7 +90,7 @@ function assert(ok, msg) {
       if (init) await c.addInitScript(init);
       const page = await c.newPage();
       await page.goto(base + '/zh/');
-      assert((await order(page)) === 'open,android:hidden,iphone', 'order ' + (await order(page)));
+      assert((await order(page)) === 'open,iphone', 'order ' + (await order(page)));
       await page.click('#iphone summary');
       assert((await page.locator('#iphone li').count()) === 3, 'no three steps');
       assert(await page.locator('#iphone ol').isVisible(), 'steps not shown');
@@ -113,7 +102,7 @@ function assert(ok, msg) {
     const c = await ctx({ javaScriptEnabled: false, userAgent: UA.iphone });
     const page = await c.newPage();
     await page.goto(base + '/');
-    assert((await order(page)) === 'open,android,iphone:hidden', 'order ' + (await order(page)));
+    assert((await order(page)) === 'open,iphone:hidden', 'order ' + (await order(page)));
     await c.close();
   });
 
@@ -256,7 +245,7 @@ function assert(ok, msg) {
   await check('slashes', async () => {
     const c = await ctx();
     const bad = [];
-    for (const p of ['/zh', '/ms', '/android', '/zh/android', '/ms/android', '/app']) {
+    for (const p of ['/zh', '/ms', '/app']) {
       const res = await c.request.get(base + p, { maxRedirects: 5 });
       if (res.status() !== 200 || !res.url().endsWith(p + '/')) bad.push(`${p} → ${res.url()} ${res.status()}`);
     }

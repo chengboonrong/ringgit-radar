@@ -28,14 +28,6 @@ class ApiException implements Exception {
 /// Where art comes from: the store's own image server, full size (1920x1080). Ringgit Radar keeps no copies.
 String imageUrl(String hash) => 'https://img-eshop.cdn.nintendo.net/i/$hash.jpg';
 
-/// Picks the decode width that covers [logicalWidth] at [pixelRatio] without going far over.
-int imageWidthFor(double logicalWidth, double pixelRatio) {
-  final px = logicalWidth * pixelRatio;
-  if (px <= 320) return 320;
-  if (px <= 640) return 640;
-  return 1280;
-}
-
 class ApiClient {
   ApiClient([Dio? dio])
       : _dio = dio ??

@@ -439,7 +439,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyDeviceBody =>
-      '你的愿望单、主题和语言选择以及“显示全部游戏”设置只保存在这台设备上：网页版保存在浏览器的本地存储中，Android 应用保存在应用的偏好设置中。打开愿望单时，应用会按游戏编号向我们的服务器请求这些游戏，因此服务器会在这次请求中收到这些编号，以便作出回应。服务器不会保存这些编号，也不会把它们与你关联。';
+      '你的愿望单、主题和语言选择以及“显示全部游戏”设置只保存在这台设备上，保存在浏览器的本地存储中。打开愿望单时，应用会按游戏编号向我们的服务器请求这些游戏，因此服务器会在这次请求中收到这些编号，以便作出回应。服务器不会保存这些编号，也不会把它们与你关联。';
 
   @override
   String get privacyLogsTitle => '我们的服务器记录什么';
@@ -453,14 +453,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyPicturesBody =>
-      '游戏封面和截图直接从商店的图片服务器（img-eshop.cdn.nintendo.net）载入。你的浏览器或手机会向它请求每张图片，因此任天堂会收到你的网络地址和一般的请求信息，适用任天堂自己的隐私政策。Ringgit Radar 不保存也不转交任何图片。';
+      '游戏封面和截图直接从商店的图片服务器（img-eshop.cdn.nintendo.net）载入。你的浏览器会向它请求每张图片，因此任天堂会收到你的网络地址和一般的请求信息，适用任天堂自己的隐私政策。Ringgit Radar 不保存也不转交任何图片。';
 
   @override
   String get privacyOthersTitle => '还有谁会看到你的访问';
 
   @override
   String get privacyOthersBody =>
-      '网站及其服务器运行在 Vercel 上。Vercel 按其自己的政策保存请求日志，其中可能包括你请求的页面、时间、你的网络地址和浏览器类型。价格数据存放在 Supabase；那里只有游戏价格，没有任何访客信息，而且只接收我们服务器的请求。除了那些图片，网页版的所有内容（包括字体）都从我们自己的地址载入，Android 应用也只与我们的服务器通信。';
+      '网站及其服务器运行在 Vercel 上。Vercel 按其自己的政策保存请求日志，其中可能包括你请求的页面、时间、你的网络地址和浏览器类型。价格数据存放在 Supabase；那里只有游戏价格，没有任何访客信息，而且只接收我们服务器的请求。除了那些图片，网站的所有内容（包括字体）都从我们自己的地址载入。';
 
   @override
   String get privacyNotNintendoTitle => '不是任天堂';

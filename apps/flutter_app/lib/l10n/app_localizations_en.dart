@@ -448,7 +448,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyDeviceBody =>
-      'Your Wish List, your theme and language choices and the \"Show all titles\" setting are saved on this device only: in the browser\'s local storage on the web, in the app\'s preferences on Android. When you open your Wish List, the app asks our server for those games by their ids, so the server receives the ids in that request to answer it. It does not keep them or link them to you.';
+      'Your Wish List, your theme and language choices and the \"Show all titles\" setting are saved on this device only, in your browser\'s local storage. When you open your Wish List, the app asks our server for those games by their ids, so the server receives the ids in that request to answer it. It does not keep them or link them to you.';
 
   @override
   String get privacyLogsTitle => 'What our server logs';
@@ -463,14 +463,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPicturesBody =>
-      'Game art and screenshots load straight from the store\'s image server (img-eshop.cdn.nintendo.net). Your browser or phone asks it for each picture, so Nintendo receives your internet address and the usual details of a request, under Nintendo\'s own privacy policy. Ringgit Radar does not keep or pass on any pictures.';
+      'Game art and screenshots load straight from the store\'s image server (img-eshop.cdn.nintendo.net). Your browser asks it for each picture, so Nintendo receives your internet address and the usual details of a request, under Nintendo\'s own privacy policy. Ringgit Radar does not keep or pass on any pictures.';
 
   @override
   String get privacyOthersTitle => 'Who else sees your visit';
 
   @override
   String get privacyOthersBody =>
-      'The site and its server run on Vercel. Vercel keeps request logs under its own policy, which can include the page you asked for, the time, your internet address and your browser type. Price data is stored with Supabase; it holds game prices and nothing about visitors, and it only ever hears from our server. Apart from those pictures, the web version loads everything, fonts included, from our own address, and the Android app talks only to our server.';
+      'The site and its server run on Vercel. Vercel keeps request logs under its own policy, which can include the page you asked for, the time, your internet address and your browser type. Price data is stored with Supabase; it holds game prices and nothing about visitors, and it only ever hears from our server. Apart from those pictures, the site loads everything, fonts included, from our own address.';
 
   @override
   String get privacyNotNintendoTitle => 'Not Nintendo';

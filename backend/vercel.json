@@ -5,9 +5,8 @@
   "outputDirectory": "public",
   "functions": { "api/index.go": { "maxDuration": 30 } },
   "redirects": [
-    { "source": "/android.html", "has": [{ "type": "host", "value": "ringgit-radar-mu.vercel.app" }], "destination": "https://ringgitradar.snitco.com/android/", "permanent": true },
-    { "source": "/:path((?!v1/|healthz$|ringgit-radar\\.apk$|flutter_service_worker\\.js$|carry\\.html$|robots\\.txt$|api/).*)", "has": [{ "type": "host", "value": "ringgit-radar-mu.vercel.app" }], "destination": "/carry.html?p=/:path", "permanent": false },
-    { "source": "/:p(zh|ms|app|android|zh/android|ms/android)", "destination": "/:p/", "permanent": true }
+    { "source": "/:path((?!v1/|healthz$|flutter_service_worker\\.js$|carry\\.html$|robots\\.txt$|api/).*)", "has": [{ "type": "host", "value": "ringgit-radar-mu.vercel.app" }], "destination": "/carry.html?p=/:path", "permanent": false },
+    { "source": "/:p(zh|ms|app)", "destination": "/:p/", "permanent": true }
   ],
   "rewrites": [
     { "source": "/v1/:path*", "destination": "/api/index?p=/v1/:path*" },

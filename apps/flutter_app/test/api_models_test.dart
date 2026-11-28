@@ -7,12 +7,6 @@ void main() {
     test('art loads from the store\'s image server, not ours', () {
       expect(imageUrl('abc'), 'https://img-eshop.cdn.nintendo.net/i/abc.jpg');
     });
-
-    test('decode width covers the display size', () {
-      expect(imageWidthFor(150, 2), 320);
-      expect(imageWidthFor(300, 2), 640);
-      expect(imageWidthFor(400, 3), 1280);
-    });
   });
 
   group('list query to request', () {
