@@ -10,8 +10,9 @@ Group=ringgit
 # DATABASE_URL, optional USER_AGENT; root-owned, mode 0600, outside the repo
 EnvironmentFile=/etc/ringgit-radar/env
 ExecStart=/opt/ringgit-radar/collector
-# a sweep takes about 4 to 5 minutes; this only stops one that hangs
-TimeoutStartSec=30min
+# a sweep takes about 5 to 10 minutes, but a throttled Pi (under-voltage) once needed over 30;
+# this only stops one that hangs
+TimeoutStartSec=60min
 Nice=10
 NoNewPrivileges=true
 ProtectSystem=strict
