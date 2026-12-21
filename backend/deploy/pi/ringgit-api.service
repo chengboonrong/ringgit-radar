@@ -1,0 +1,24 @@
+[Unit]
+Description=Ringgit Radar API (reached through the Cloudflare Tunnel)
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+User=ringgit
+Group=ringgit
+# loopback only: cloudflared on this Pi is the one way in. The tunnel sets Cf-Connecting-Ip; behind Vercel's
+# rewrite that is a Vercel address, so the rate limit counts per Vercel address there.
+Environment=HOST=127.0.0.1 PORT=8088 TRUST_PROXY=cloudflare GOMEMLIMIT=64MiB
+# DATABASE_URL
+EnvironmentFile=/etc/ringgit-radar/env
+ExecStart=/opt/ringgit-radar/api
+Restart=on-failure
+RestartSec=5
+MemoryMax=200M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

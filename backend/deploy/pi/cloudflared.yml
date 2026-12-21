@@ -1,0 +1,8 @@
+# The Cloudflare Tunnel on the Pi: installed to /etc/cloudflared/config.yml by tunnel.sh.
+# The tunnel was made on the Mac (cloudflared tunnel create ringgit-pi; route dns ringgit-pi ringgitradar-api.snitco.com).
+tunnel: 394bb456-e79c-48f5-b630-29c938bb0873
+credentials-file: /etc/cloudflared/394bb456-e79c-48f5-b630-29c938bb0873.json
+ingress:
+  - hostname: ringgitradar-api.snitco.com
+    service: http://localhost:8088
+  - service: http_status:404

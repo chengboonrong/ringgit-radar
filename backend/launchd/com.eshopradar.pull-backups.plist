@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.eshopradar.pull-backups</string>
+	<!-- Copies the Pi's nightly dumps to the Mac; keeps every one it has ever copied. A run missed while the
+	     Mac sleeps happens on wake. Fill in YOU, YOUR_KEY, PI_USER and PI_ADDRESS in the installed copy only:
+	     this repo is public. The Pi's address is a DHCP lease: reserve it on the router. -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/rsync</string>
+		<string>-rt</string>
+		<string>--ignore-existing</string>
+		<string>--exclude=*.part</string>
+		<string>-e</string>
+		<string>/usr/bin/ssh -o BatchMode=yes -o ConnectTimeout=20 -i /Users/YOU/.ssh/YOUR_KEY</string>
+		<string>PI_USER@PI_ADDRESS:/var/backups/ringgit-radar/</string>
+		<string>/Users/YOU/ringgit-radar-backups/</string>
+	</array>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>9</integer>
+		<key>Minute</key>
+		<integer>30</integer>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>/Users/YOU/Library/Logs/eshop-radar-pull-backups.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/YOU/Library/Logs/eshop-radar-pull-backups.log</string>
+</dict>
+</plist>
