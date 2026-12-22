@@ -91,6 +91,18 @@ type Product struct {
 	Raw          json.RawMessage
 	FirstSeenAt  pgtype.Timestamptz
 	LastSeenAt   pgtype.Timestamptz
+	Category     string
+	ReleaseDate  pgtype.Date
+	Sdate        string
+	Image        string
+	Screenshots  []string
+	Dcolors      []string
+	Genres       []string
+	Description  string
+	Tagline      string
+	Players      string
+	Addons       []string
+	Flagged      bool
 }
 
 type RemovedProduct struct {

@@ -865,3 +865,28 @@ func TestRemovedProductsHasRowLevelSecurity(t *testing.T) {
 		t.Error("removed_products has row level security off")
 	}
 }
+
+// The catalog's fields are generated when a product is written, so a malformed source item must still be
+// storable: one failing insert would fail the whole sweep.
+func TestMalformedSourceItemIsStoredAndListed(t *testing.T) {
+	e := newEnv(t)
+	e.add(game{nsuid: "1", title: "Odd", publisher: "P", regular: 1000,
+		raw: map[string]any{"dsdate": "2026-02-31", "genre": "Action", "sslurl": nil, "player": map[string]any{}, "hcopy": "x"}})
+	e.add(game{nsuid: "2", title: "Dated", publisher: "P", regular: 1000,
+		raw: map[string]any{"dsdate": "2026-02-28 00:00:00", "genre": []string{"Action"}}})
+	var odd, dated *string
+	var genres []string
+	ctx := context.Background()
+	if err := e.pool.QueryRow(ctx, `SELECT release_date::text, genres FROM catalog WHERE nsuid = '1'`).Scan(&odd, &genres); err != nil {
+		t.Fatal(err)
+	}
+	if odd != nil || len(genres) != 0 {
+		t.Errorf("malformed item: release_date %v, genres %v; want none", odd, genres)
+	}
+	if err := e.pool.QueryRow(ctx, `SELECT release_date::text FROM catalog WHERE nsuid = '2'`).Scan(&dated); err != nil {
+		t.Fatal(err)
+	}
+	if dated == nil || *dated != "2026-02-28" {
+		t.Errorf("release_date = %v, want 2026-02-28", dated)
+	}
+}
