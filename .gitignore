@@ -6,5 +6,6 @@
 
 /backend/public/
 /backend/.vercel/
-/backend/deploy/pi/collector-linux-*
+/backend/deploy/pi/*-linux-*
 /.impeccable/review/
+/backend/deploy/pi/*.json

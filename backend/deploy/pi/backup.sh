@@ -6,7 +6,8 @@ set -eu
 : "${DATABASE_URL:?DATABASE_URL is not set}"
 dir="${BACKUP_DIR:-/var/backups/ringgit-radar}"
 keep_days=14
-umask 077
+# group ringgit may read the dumps, so the owner's account can copy them off the Pi
+umask 027
 mkdir -p "$dir"
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 part="$dir/ringgit-$stamp.dump.part"
